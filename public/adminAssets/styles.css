@@ -1,0 +1,111 @@
+:root{
+  --purple-950:#1c0733;
+  --purple-900:#2a0a4d;
+  --purple-800:#33115f;
+  --orange-500:#f9772f;
+  --orange-400:#fb9349;
+  --bg:#f5f3fa;
+  --card:#ffffff;
+  --text-dark:#251238;
+  --text-muted:#7a7189;
+  --border:#ece8f5;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg);
+  color:var(--text-dark);
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+a{text-decoration:none}
+
+/* ---- Sidebar ---- */
+.mu-sidebar{
+  width:230px;
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--purple-900) 0%,var(--purple-950) 100%);
+  color:#fff;
+  position:fixed;
+  left:0;top:0;bottom:0;
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+}
+.mu-logo{display:flex;align-items:center;gap:10px;padding:0 8px 28px;font-weight:700;font-size:1.05rem}
+.mu-logo img{width:32px}
+.mu-nav{flex:1}
+.mu-nav a{
+  display:block;color:rgba(255,255,255,.72);
+  padding:10px 14px;border-radius:8px;font-size:.92rem;margin-bottom:4px;font-weight:500;
+}
+.mu-nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.mu-nav a.active{background:var(--orange-500);color:#fff}
+.mu-logout{color:rgba(255,255,255,.55);padding:10px 14px;font-size:.9rem}
+.mu-logout:hover{color:#fff}
+
+/* ---- Main area ---- */
+.mu-main{margin-left:230px;min-height:100vh}
+.mu-topbar{
+  background:#fff;border-bottom:1px solid var(--border);
+  padding:16px 32px;display:flex;justify-content:space-between;align-items:center;
+}
+.mu-topbar h1{font-size:1.15rem;font-weight:700;color:var(--purple-900);margin:0}
+.mu-user{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem}
+.mu-user img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.mu-content{padding:28px 32px}
+
+/* ---- Cards / stats ---- */
+.mu-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:20px;
+}
+.mu-stat .mu-stat-value{font-size:1.6rem;font-weight:800;color:var(--purple-900)}
+.mu-stat .mu-stat-label{color:var(--text-muted);font-size:.85rem}
+.mu-action-title{font-weight:700;color:var(--purple-900);margin-bottom:2px}
+.mu-action-desc{font-size:.85rem;color:var(--text-muted)}
+.mu-link-orange{color:var(--orange-500);font-weight:600;font-size:.9rem}
+.mu-panel-dark{
+  background:var(--purple-900);color:#fff;border-radius:12px;padding:20px;
+}
+.mu-panel-dark .mu-link-orange{color:var(--orange-400)}
+.mu-table{width:100%;font-size:.9rem}
+.mu-table th{color:var(--text-muted);font-weight:600;font-size:.78rem;text-transform:none;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.mu-table td{padding:10px 0;border-bottom:1px solid var(--border)}
+.badge-live{background:#e7f8ee;color:#1f9d55;font-weight:600;font-size:.75rem;padding:4px 10px;border-radius:20px}
+.progress-thin{height:8px;border-radius:6px;background:#efeaf9}
+.progress-thin .progress-bar{background:var(--orange-500)}
+
+/* ---- Forms ---- */
+.mu-form-label{font-weight:600;font-size:.88rem;color:var(--text-dark);margin-bottom:6px}
+.form-control,.form-select{
+  border:1px solid #ddd6ec;border-radius:8px;padding:10px 12px;font-size:.92rem;
+}
+.form-control:focus,.form-select:focus{
+  border-color:var(--orange-500);box-shadow:0 0 0 3px rgba(249,119,47,.15);
+}
+.btn-mu-primary{
+  background:var(--purple-900);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:600;
+}
+.btn-mu-primary:hover{background:var(--purple-950);color:#fff}
+.btn-mu-outline{
+  background:#fff;color:var(--purple-900);border:1px solid #ddd6ec;border-radius:8px;padding:10px 20px;font-weight:600;
+}
+.mu-dropzone{
+  border:1.5px dashed #ddd6ec;border-radius:10px;padding:26px;text-align:center;color:var(--text-muted);
+  background:#fbfaff;cursor:pointer;font-size:.88rem;
+}
+.mu-dropzone:hover{border-color:var(--orange-500);color:var(--orange-500)}
+.mu-step-pill{
+  border-radius:20px;padding:6px 16px;font-size:.85rem;font-weight:600;border:1px solid #ddd6ec;color:var(--text-muted);
+}
+.mu-step-pill.active{background:var(--orange-500);color:#fff;border-color:var(--orange-500)}
+.mu-step-pill.done{background:#e7f8ee;color:#1f9d55;border-color:#cdeedb}
+.mu-platform-check{
+  border:1px solid var(--border);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:500;
+}
+.mu-platform-check input{margin:0}
+
+@media(max-width:900px){
+  .mu-sidebar{transform:translateX(-100%);transition:.25s;z-index:50}
+  .mu-sidebar.open{transform:translateX(0)}
+  .mu-main{margin-left:0}
+}
